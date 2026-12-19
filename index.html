@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology DNA Base Pairing</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#f3efff;color:#24163f;margin:0;padding:32px}main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}label{display:block;margin:16px 0 6px;font-weight:650}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #c4b5e8;width:100%;box-sizing:border-box;text-transform:uppercase}button{background:#6d28d9;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700;text-transform:none}#out{background:#efe9ff;padding:16px;border-radius:12px;margin-top:20px;line-height:1.7;word-break:break-all;font-family:ui-monospace,monospace}</style></head>
+<body><main><h1>🧬 Biology DNA Base Pairing</h1>
+<p>Find the complementary DNA strand and GC content. A quick study aid for biology students.</p>
+<label for="seq">DNA sequence (A, T, C and G only)</label><input id="seq" value="ATGCGTACGTAG">
+<button id="go">Find complementary strand</button><div id="out" aria-live="polite"></div>
+<p><strong>Base-pairing rules:</strong> A pairs with T, and C pairs with G.</p></main>
+<script>
+const out=document.getElementById('out');
+function calc(){const s=document.getElementById('seq').value.toUpperCase().replace(/\s+/g,'');
+if(!s||/[^ATCG]/.test(s)){out.textContent='Please enter a sequence using only A, T, C and G.';return;}
+const pair={A:'T',T:'A',C:'G',G:'C'};
+const comp=s.split('').map(b=>pair[b]).join('');
+const gc=s.split('').filter(b=>b==='G'||b==='C').length;
+out.innerHTML='Original:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'+s+'<br>Complementary: '+comp+'<br>Length: '+s.length+' bases<br>GC content: '+(gc/s.length*100).toFixed(1)+'%';}
+document.getElementById('go').addEventListener('click',calc);calc();
+</script></body></html>
